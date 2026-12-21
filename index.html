@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>冬の自分に贈る ご褒美アイテムチャート｜ステップ式</title>
+  <title>冬の自分に贈る ご褒美アイテムチャート</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,27 +17,27 @@
       --safe:env(safe-area-inset-bottom);
     }
     *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-    html,body{height:100%}
-    body{margin:0; font-family:'Inter','Noto Sans JP',sans-serif; background:linear-gradient(180deg,var(--bg) 0%,#fff 100%); color:var(--ink); font-size:16px}
-    .wrap{max-width:860px; margin:0 auto; padding:16px 14px calc(148px + var(--safe))}
-    .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; position:relative}
+    html,body{height:100%} html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+    body{margin:0; font-family:'Inter','Noto Sans JP',sans-serif; background:linear-gradient(180deg,var(--bg) 0%,#fff 100%); color:var(--ink); font-size:18px}
+    .wrap{max-width:480px; margin:0 auto; padding:12px 10px calc(110px + var(--safe))}
+    .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 14px; position:relative}
     .card::before{content:""; position:absolute; inset:0 0 auto 0; height:6px; background:linear-gradient(90deg,var(--brand-200),var(--brand-300),var(--brand-200)); border-radius:16px 16px 0 0}
-    h1{margin:8px 0 4px; font-size:clamp(20px,5vw,26px); letter-spacing:.04em}
-    .lead{color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.7}
+    .start{text-align:center; padding:24px 4px 8px; min-height:calc(100svh - 70px); display:flex; flex-direction:column; justify-content:center}
+    .start-kicker{margin:0; font-size:17px; color:var(--brand); font-weight:700; letter-spacing:.2em}
+    .start-title{margin:6px 0 18px; font-size:clamp(26px,7vw,32px); letter-spacing:.06em; line-height:1.4}
+    .start-text{margin:0 auto 26px; max-width:560px; text-align:center; font-size:18px; line-height:1.9; color:var(--ink)}
+    .start-btn{font-size:20px; min-height:62px; margin:0 auto}
 
-    .intro{background:linear-gradient(180deg,var(--brand-200),#fff); border:1px solid var(--line); border-radius:12px; padding:12px; margin:0 0 10px}
-    .intro .kicker{font-weight:700; font-size:14px; display:block; margin-bottom:4px}
-    .intro .intro-text{margin:0; color:var(--muted); line-height:1.6; font-size:14px}
-
-    .question{display:inline-block; position:relative; font-weight:700; font-size:17px; line-height:1.6; margin:8px 0 16px; padding:12px 18px; border:1.5px solid #cfc6b6; border-radius:999px; background:#fff}
+    .question{display:inline-block; position:relative; font-weight:700; font-size:20px; line-height:1.6; margin:8px 0 18px; padding:14px 16px; border:1.5px solid #cfc6b6; border-radius:20px; display:block; background:#fff}
     .question::after{content:""; position:absolute; left:50%; bottom:-8px; width:14px; height:14px; background:#fff; border-right:1.5px solid #cfc6b6; border-bottom:1.5px solid #cfc6b6; transform:translateX(-50%) rotate(45deg)}
-    .q-wrap{text-align:center}
+    .ph{display:inline-block}
+    body{line-break:strict; overflow-wrap:anywhere}
+    .q-wrap{text-align:center; margin-bottom:4px}
 
     .choices{display:grid; gap:12px; grid-template-columns:1fr}
-    @media (min-width:640px){ .choices{grid-template-columns:repeat(2,1fr)} }
-    .choice{display:flex; gap:12px; align-items:flex-start; text-align:left; width:100%; padding:16px; border:1px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; font:inherit; color:inherit; line-height:1.7; transition:border-color .15s, box-shadow .15s, background .15s}
+    .choice{display:flex; gap:12px; align-items:flex-start; text-align:left; width:100%; padding:18px 16px; border:1px solid var(--line); border-radius:14px; background:#fff; cursor:pointer; font:inherit; font-size:19px; color:inherit; line-height:1.7; transition:border-color .15s, box-shadow .15s, background .15s}
     .choice:active{background:#fcfaf6}
-    .choice .badge{flex:0 0 32px; height:32px; border-radius:50%; display:grid; place-items:center; font-weight:700; border:1.5px solid currentColor; background:#fff}
+    .choice .badge{flex:0 0 36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:700; border:1.5px solid currentColor; background:#fff}
     .choice[data-letter="A"] .badge{color:var(--accA)}
     .choice[data-letter="B"] .badge{color:var(--accB)}
     .choice mark{background:linear-gradient(transparent 55%, #fbeaa0 55%); color:inherit; font-weight:700; padding:0 1px}
@@ -47,7 +47,7 @@
     .choice[aria-pressed="true"] .badge span{color:#fff}
 
     .result{display:none; margin-top:12px; text-align:center}
-    .result-kicker{font-size:13px; color:var(--muted); letter-spacing:.1em; margin:4px 0}
+    .result-kicker{font-size:16px; color:var(--muted); letter-spacing:.1em; margin:4px 0}
     .result-type{font-size:clamp(24px,6vw,30px); font-weight:700; margin:4px 0 14px; letter-spacing:.06em}
     .result-icon{width:96px; height:96px; margin:0 auto 6px; color:var(--ink)}
     .result-icon svg{width:100%; height:100%}
@@ -58,41 +58,39 @@
     .product-img{margin:0 auto 10px}
     .product-img:empty{display:none}
     .product-img img{height:260px; width:auto; max-width:100%; display:block; margin:0 auto; border-radius:10px; object-fit:contain}
-    .product-name{font-size:19px; font-weight:700; margin:4px 0 2px}
-    .product-sub{font-size:12px; color:var(--muted); margin:0 0 8px}
-    .product-desc{font-size:14px; line-height:1.8; margin:8px 0 0; text-align:left}
-    .product-note{font-size:11px; color:var(--muted); margin:8px 0 0; text-align:left}
-    .page-chip{display:inline-block; margin-top:10px; padding:4px 12px; border-radius:999px; background:#7a6a55; color:#fff; font-size:12px; font-weight:700}
-    .path{margin:14px 0 0; padding:12px; border-radius:12px; background:#faf8f3; border:1px dashed #ddd4c4; text-align:left; font-size:13px; color:var(--muted); line-height:1.7}
+    .product-name{font-size:22px; font-weight:700; margin:4px 0 2px}
+    .product-sub{font-size:14px; color:var(--muted); margin:0 0 8px}
+    .product-desc{font-size:17px; line-height:1.8; margin:8px 0 0; text-align:center}
+    .product-note{font-size:13px; color:var(--muted); margin:8px 0 0; text-align:center}
+    .page-chip{display:inline-block; margin-top:10px; padding:4px 12px; border-radius:999px; background:#7a6a55; color:#fff; font-size:14px; font-weight:700}
+    .path-item{margin-bottom:8px}
+    .path{margin:14px 0 0; padding:12px; border-radius:12px; background:#faf8f3; border:1px dashed #ddd4c4; text-align:left; font-size:15px; color:var(--muted); line-height:1.8}
     .path b{color:var(--ink)}
 
     .nav{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
-    .btn{cursor:pointer; min-height:48px; padding:14px 18px; border-radius:12px; border:1px solid var(--line); background:#fff; font-weight:700; width:100%; font-size:15px; color:var(--ink)}
+    .btn{cursor:pointer; min-height:48px; padding:14px 18px; border-radius:12px; border:1px solid var(--line); background:#fff; font-weight:700; width:100%; font-size:18px; color:var(--ink)}
     .btn.primary{background:linear-gradient(180deg,var(--brand),#9c7a44); color:#fff; border-color:#9c7a44}
     .btn.line{background:#06c755; color:#fff; border-color:#05b14c}
     .btn[disabled]{opacity:.5; cursor:not-allowed}
     #navBar{position:fixed; left:0; right:0; bottom:0; z-index:9999; background:#fff; border-top:1px solid var(--line); box-shadow:0 -10px 30px rgba(60,45,20,.06); padding:12px 12px calc(12px + var(--safe))}
-    #navBar .row{display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:860px; margin:0 auto}
-    @media (min-width:640px){ #navBar .row{grid-template-columns:160px 1fr} }
+    #navBar .row{display:grid; grid-template-columns:1fr 2fr; gap:10px; max-width:480px; margin:0 auto}
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="card" id="app" aria-live="polite">
-      <div class="intro" role="note" aria-label="チャートの説明">
-        <span class="kicker">冬の自分に贈る <b>ご褒美アイテムチャート</b></span>
-        <p class="intro-text">
-          冷たい外気や暖房による乾燥で、冬の肌はうるおいを奪われがち。質問に<strong>A・Bどちらか近いほう</strong>を選ぶだけで、今のあなたにぴったりの<strong>「冬のご褒美」</strong>をご提案します。
-        </p>
+      <div id="startView" class="start">
+        <p class="start-kicker">冬の自分に贈る</p>
+        <h1 class="start-title">ご褒美アイテムチャート</h1>
+        <p class="start-text"><span class="ph">冷たい外気や</span><span class="ph">暖房による乾燥で、</span><span class="ph">冬の肌は</span><span class="ph">うるおいを</span><span class="ph">奪われがち。</span><br><span class="ph">質問に</span><span class="ph"><strong>A・Bどちらか</strong></span><span class="ph"><strong>近いほう</strong>を</span><span class="ph">選ぶだけで、</span><span class="ph">今のあなたに</span><span class="ph">ぴったりの</span><span class="ph"><strong>「冬のご褒美」</strong>を</span><span class="ph">ご提案します。</span></p>
+        <button class="btn primary start-btn" id="btnStart">診断スタート</button>
       </div>
-      <h1>ご褒美アイテムチャート</h1>
-      <p class="lead">各ステップで <b>A/B</b> の<strong>どちらか1つ</strong>を選んでください。答えるとあなたにぴったりのご褒美アイテムがわかります。</p>
 
       <div id="questionView"></div>
 
       <div class="result" id="resultView">
         <div class="hero-img" id="heroImg" aria-hidden="true"></div>
-        <p class="result-kicker">あなたにおすすめの冬のご褒美は…</p>
+        <p class="result-kicker"><span class="ph">あなたにおすすめの</span><span class="ph">冬のご褒美は…</span></p>
         <div class="result-icon" id="resIcon" aria-hidden="true"></div>
         <div class="result-type" id="resType"></div>
         <div class="product">
@@ -105,8 +103,8 @@
         </div>
         <div class="path" id="resPath"></div>
         <div class="nav">
-          <button class="btn" id="btnRestart">はじめから</button>
           <button class="btn line" id="btnShareLine">結果をLINEで送る</button>
+          <button class="btn" id="btnRestart">はじめから</button>
         </div>
       </div>
     </section>
@@ -143,36 +141,41 @@
     };
 
     /* ===== 質問（分岐） ===== */
+    // 「/」は改行してよい位置（言葉の途中で改行されないようにするため）
     const QUESTIONS = {
       q1: {
-        title: '今のあなたの「肌の願い」に一番近いのは？',
+        title: '今のあなたの/「肌の願い」に/一番近いのは？',
         choices: {
-          A: { html: '<mark>肌全体</mark>を贅沢にケアしたい', text: '肌全体を贅沢にケアしたい', next: 'q2a' },
-          B: { html: '印象を左右する<mark>目もと</mark>を集中的にケアしたい', text: '印象を左右する目もとを集中的にケアしたい', next: 'q2b' }
+          A: { html: '<mark>肌全体</mark>を/贅沢に/ケアしたい', next: 'q2a' },
+          B: { html: '印象を/左右する/<mark>目もと</mark>を/集中的に/ケアしたい', next: 'q2b' }
         }
       },
       q2a: {
-        title: '冬の厳しい環境を過ごす肌に対して、お手入れで求めたいことは？',
+        title: '冬の/厳しい環境を/過ごす肌に対して、/お手入れで/求めたいことは？',
         choices: {
-          A: { text: '環境ダメージから肌を守り、もっちり包み込まれるような「冬の安心感」を手に入れたい', result: 'mamori' },
-          B: { text: 'ハリやシワなど、目に見える肌の変化にアプローチしたい', next: 'q3' }
+          A: { html: '環境ダメージから/肌を守り、/もっちり/包み込まれるような/「冬の安心感」を/手に入れたい', result: 'mamori' },
+          B: { html: 'ハリやシワなど、/目に見える/肌の変化に/アプローチしたい', next: 'q3' }
         }
       },
       q3: {
-        title: '今、特に「手応え」を感じたいポイントは？',
+        title: '今、特に/「手応え」を/感じたい/ポイントは？',
         choices: {
-          A: { text: 'シワを改善して、ひき上がるようなハリ感がほしい', result: 'seme' },
-          B: { text: '吸いつくような濃密なハリとうるおいで満たしたい', result: 'mitasu' }
+          A: { html: 'シワを改善して、/ひき上がるような/ハリ感がほしい', result: 'seme' },
+          B: { html: '吸いつくような/濃密なハリと/うるおいで/満たしたい', result: 'mitasu' }
         }
       },
       q2b: {
-        title: '今、特に気にかけてケアしたいことは？',
+        title: '今、特に/気にかけて/ケアしたいことは？',
         choices: {
-          A: { text: 'まぶたのハリ不足をケアして、スッキリ明るい眼差しになりたい', result: 'kagayaki' },
-          B: { text: '目もとの変化を強く感じているので、リッチなケアで印象を格上げしたい', result: 'shikou' }
+          A: { html: 'まぶたの/ハリ不足を/ケアして、/スッキリ明るい/眼差しに/なりたい', result: 'kagayaki' },
+          B: { html: '目もとの変化を/強く/感じているので、/リッチなケアで/印象を/格上げしたい', result: 'shikou' }
         }
       }
     };
+
+    // 「/」区切り → 改行位置つきのHTML、または普通の文字
+    const ph = (t) => t.split(/\/(?![a-z]+>)/).map(p => `<span class="ph">${p}</span>`).join('');
+    const plain = (t) => t.replace(/\//g, '').replace(/<[^>]+>/g, '');
 
     /* ===== 結果 ===== */
     const ICONS = {
@@ -186,24 +189,24 @@
     const RESULTS = {
       mamori: {
         type: '守りのご褒美', name: 'プログラム30', sub: '', page: 'P.8',
-        desc: '30日間の集中ケア。なめらかなヴェールで肌を包み込み、環境ダメージ※から肌を守ります。',
-        note: '※紫外線や寒冷・屋内外の温度差のこと'
+        desc: '30日間の/集中ケア。/なめらかな/ヴェールで/肌を包み込み、/環境ダメージ※から/肌を守ります。',
+        note: '※紫外線や/寒冷・/屋内外の/温度差のこと'
       },
       seme: {
-        type: '攻めのご褒美', name: '薬用ラインズリセット', sub: '＜医薬部外品＞（販売名：メナード 薬用エッセンスW）', page: 'P.9',
-        desc: 'シワ改善の本格ケア。顔全体がひき上がるような、自信の持てるハリ肌へ。', note: ''
+        type: '攻めのご褒美', name: '薬用ラインズリセット', sub: '＜医薬部外品＞/（販売名：/メナード 薬用エッセンスW）', page: 'P.9',
+        desc: 'シワ改善の/本格ケア。/顔全体が/ひき上がるような、/自信の持てる/ハリ肌へ。', note: ''
       },
       mitasu: {
         type: '満たすご褒美', name: 'コラックス', sub: '', page: 'P.10',
-        desc: '湧き上がるようなうるおい。フェイスラインの肌までひきしまった印象をもたらします。', note: ''
+        desc: '湧き上がるような/うるおい。/フェイスラインの/肌まで/ひきしまった/印象を/もたらします。', note: ''
       },
       kagayaki: {
         type: '輝きのご褒美', name: 'コラックス アイ', sub: '', page: 'P.10',
-        desc: 'まぶたにハリを与え、スッキリ明るく、若々しい表情をひき出します。', note: ''
+        desc: 'まぶたに/ハリを与え、/スッキリ明るく、/若々しい表情を/ひき出します。', note: ''
       },
       shikou: {
         type: '至高のご褒美', name: 'エンベリエ アイクリーム', sub: '', page: 'P.10',
-        desc: '目もと印象を贅沢に格上げ。濃密なうるおいで、凛としたドラマチックな眼差しへ。', note: ''
+        desc: '目もと印象を/贅沢に格上げ。/濃密な/うるおいで、/凛とした/ドラマチックな/眼差しへ。', note: ''
       }
     };
 
@@ -231,7 +234,7 @@
       root.innerHTML = '';
 
       const qw = document.createElement('div'); qw.className = 'q-wrap';
-      qw.innerHTML = `<div class="question">${q.title}</div>`;
+      qw.innerHTML = `<div class="question">${ph(q.title)}</div>`;
       root.appendChild(qw);
 
       const grid = document.createElement('div'); grid.className = 'choices';
@@ -240,7 +243,7 @@
         const btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'choice'; btn.dataset.letter = l;
         btn.setAttribute('aria-pressed', state.answers[id] === l ? 'true' : 'false');
-        btn.innerHTML = `<span class="badge"><span>${l}</span></span><span>${c.html || c.text}</span>`;
+        btn.innerHTML = `<span class="badge"><span>${l}</span></span><span class="choice-text">${ph(c.html)}</span>`;
         btn.addEventListener('click', () => {
           state.answers[id] = l;
           // 選び直した場合、この先の古い回答はリセット
@@ -272,7 +275,15 @@
       document.getElementById('btnPrev').disabled = state.history.length <= 1;
     }
 
+    function showStart(){
+      document.getElementById('startView').style.display = 'flex';
+      document.getElementById('resultView').style.display = 'none';
+      document.getElementById('questionView').style.display = 'none';
+      document.getElementById('navBar').style.display = 'none';
+    }
+
     function toggleResult(show){
+      document.getElementById('startView').style.display = 'none';
       document.getElementById('resultView').style.display = show ? 'block' : 'none';
       document.getElementById('questionView').style.display = show ? 'none' : 'block';
       document.getElementById('navBar').style.display = show ? 'none' : 'block';
@@ -284,9 +295,9 @@
       document.getElementById('resIcon').innerHTML = ICONS[key];
       document.getElementById('resType').textContent = `【${r.type}】`;
       document.getElementById('resName').textContent = r.name;
-      const sub = document.getElementById('resSub'); sub.textContent = r.sub; sub.style.display = r.sub ? 'block' : 'none';
-      document.getElementById('resDesc').textContent = r.desc;
-      const note = document.getElementById('resNote'); note.textContent = r.note; note.style.display = r.note ? 'block' : 'none';
+      const sub = document.getElementById('resSub'); sub.innerHTML = ph(r.sub); sub.style.display = r.sub ? 'block' : 'none';
+      document.getElementById('resDesc').innerHTML = ph(r.desc);
+      const note = document.getElementById('resNote'); note.innerHTML = ph(r.note); note.style.display = r.note ? 'block' : 'none';
       document.getElementById('resPage').textContent = `商品詳細 ${r.page}`;
       const hero = document.getElementById('heroImg');
       if (RESULT_IMAGES[key]){
@@ -302,12 +313,13 @@
 
       const path = state.history.map(id => {
         const l = state.answers[id];
-        return `<div>${QUESTIONS[id].title}<br>→ <b>${l}：${QUESTIONS[id].choices[l].text}</b></div>`;
+        return `<div class="path-item">${ph(QUESTIONS[id].title)}<br>→ <b>${l}：${ph(QUESTIONS[id].choices[l].html.replace(/<\/?mark>/g,''))}</b></div>`;
       }).join('');
       document.getElementById('resPath').innerHTML = `<div style="font-weight:700;margin-bottom:4px">あなたの回答</div>${path}`;
 
       toggleResult(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      ensureLiffReady(); // 結果表示と同時にLINEの準備を始めておく
     }
 
     /* ===== ボタン ===== */
@@ -321,8 +333,12 @@
     document.getElementById('btnPrev').onclick = () => {
       if (state.history.length > 1){ state.history.pop(); saveState(); render(); }
     };
-    document.getElementById('btnRestart').onclick = () => {
+    document.getElementById('btnStart').onclick = () => {
       state.history = ['q1']; state.answers = {}; clearState(); lastResult = null; render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    document.getElementById('btnRestart').onclick = () => {
+      state.history = ['q1']; state.answers = {}; clearState(); lastResult = null; showStart();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -335,45 +351,58 @@
         const s = document.createElement('script'); s.src = src; s.async = true; s.onload = resolve; s.onerror = reject; document.head.appendChild(s);
       });
     }
+    // LIFFの準備。失敗・タイムアウトしたら false を返し、URL方式に切り替える
+    let liffState = null; // null=未試行, true=使える, false=使えない
+    function withTimeout(p, ms){
+      return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+    }
     async function ensureLiffReady(){
+      if (liffState !== null) return liffState;
       try{
-        if (!window.liff) await loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js');
-        if (window.liff && !liff._initCalled && LIFF_ID){ await liff.init({ liffId: LIFF_ID }); liff._initCalled = true; }
-      }catch(e){ console.warn('LIFF init skipped', e); }
+        if (!window.liff) await withTimeout(loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js'), 4000);
+        await withTimeout(liff.init({ liffId: LIFF_ID }), 4000);
+        liffState = true;
+      }catch(e){
+        console.warn('LIFFが使えないため、URL方式で送ります', e);
+        liffState = false;
+      }
+      return liffState;
     }
 
-    document.getElementById('btnShareLine').onclick = async () => {
-      await ensureLiffReady();
-      if (!lastResult) return;
-      const text = buildResultText(lastResult);
-      const openLineShare = (t) => {
-        const url = 'https://line.me/R/share?text=' + encodeURIComponent(t);
-        if (window.liff?.openWindow && window.liff?.isInClient?.()) liff.openWindow({ url, external: true });
-        else window.location.href = url;
-      };
+    function openLineShare(t){
+      const url = 'https://line.me/R/share?text=' + encodeURIComponent(t);
       try{
-        const inClient = !!(window.liff?.isInClient?.());
-        const loggedIn = !!(window.liff?.isLoggedIn?.());
-        if (window.liff?.isApiAvailable?.('shareTargetPicker')){
+        if (liffState && liff.isInClient()) { liff.openWindow({ url, external: false }); return; }
+      }catch(e){}
+      window.location.href = url;
+    }
+
+    const shareBtn = document.getElementById('btnShareLine');
+    shareBtn.onclick = async () => {
+      if (!lastResult || shareBtn.disabled) return;
+      const text = buildResultText(lastResult);
+      const label = shareBtn.textContent;
+      shareBtn.disabled = true; shareBtn.textContent = '準備中…';
+      try{
+        const ok = await ensureLiffReady();
+        const canPicker = ok && liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker');
+        if (canPicker){
+          shareBtn.textContent = label; // 送信先を選ぶ画面の間は元に戻す
           const res = await liff.shareTargetPicker([{ type: 'text', text }]);
           if (res) alert('結果をLINEに送りました。');
-          return;
+          // res が空＝キャンセル。何もしない
+        } else {
+          openLineShare(text);
         }
-        const ctxType = window.liff?.getContext?.()?.type;
-        if (inClient && ['utou','room','group'].includes(ctxType)){
-          if (!loggedIn) await liff.login();
-          await liff.sendMessages([{ type: 'text', text }]);
-          alert('結果をLINEに送りました。');
-          return;
-        }
-        openLineShare(text);
       }catch(e){
-        console.error('LIFF share error:', e);
-        try{ openLineShare(text); }catch{ alert('LINE送信でエラーが発生しました。'); }
+        console.error('LINE送信エラー:', e);
+        openLineShare(text);
+      }finally{
+        shareBtn.disabled = false; shareBtn.textContent = label;
       }
     };
 
-    document.addEventListener('DOMContentLoaded', render);
+    document.addEventListener('DOMContentLoaded', showStart);
   </script>
 </body>
 </html>
