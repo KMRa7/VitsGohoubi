@@ -119,8 +119,7 @@
 
   <script>
     /* ===== 設定 ===== */
-    const LIFF_ID = '22008350729-HIElBoEr'; // このページ用のLIFF IDに差し替えてください
-    const OA_BASIC_ID = 'vits-menard'; // 公式アカウントのベーシックID（例：'@abc1234'）
+    const LIFF_ID = '2008350729-HIElBoEr'; // このページ用のLIFF IDに差し替えてください
 
     // 結果画像（カラー診断と同じく、結果画面の一番上に大きく表示）
     // Dropbox等の画像URL（末尾 dl=1）を入れてください。空なら表示しません。
@@ -370,19 +369,6 @@
       return liffState;
     }
 
-    // LIFFで直接送れないとき：公式アカウントのトークを、文字が入った状態で開く
-    // （送信先を選ぶ画面は出ません。お客さまは送信ボタンを押すだけ）
-    function openOaChat(t){
-      const id = OA_BASIC_ID.trim();
-      const url = id
-        ? `https://line.me/R/oaMessage/${encodeURIComponent(id)}/?${encodeURIComponent(t)}`
-        : 'https://line.me/R/share?text=' + encodeURIComponent(t); // ID未設定時のみ
-      try{
-        if (liffState && liff.isInClient()) { liff.openWindow({ url, external: false }); return; }
-      }catch(e){}
-      window.location.href = url;
-    }
-
     const shareBtn = document.getElementById('btnShareLine');
     shareBtn.onclick = async () => {
       if (!lastResult || shareBtn.disabled) return;
@@ -399,11 +385,11 @@
           alert('結果をLINEに送りました。');
           try{ liff.closeWindow(); }catch(e){}
         } else {
-          openOaChat(text);
+          alert('LINEのトーク画面から開いたときに送信できます。');
         }
       }catch(e){
         console.error('LINE送信エラー:', e);
-        openOaChat(text);
+        alert('送信できませんでした。時間をおいてもう一度お試しください。');
       }finally{
         shareBtn.disabled = false; shareBtn.textContent = label;
       }
