@@ -99,7 +99,6 @@
           <p class="product-sub" id="resSub"></p>
           <p class="product-desc" id="resDesc"></p>
           <p class="product-note" id="resNote"></p>
-          <span class="page-chip" id="resPage"></span>
         </div>
         <div class="path" id="resPath"></div>
         <div class="nav">
@@ -298,7 +297,6 @@
       const sub = document.getElementById('resSub'); sub.innerHTML = ph(r.sub); sub.style.display = r.sub ? 'block' : 'none';
       document.getElementById('resDesc').innerHTML = ph(r.desc);
       const note = document.getElementById('resNote'); note.innerHTML = ph(r.note); note.style.display = r.note ? 'block' : 'none';
-      document.getElementById('resPage').textContent = `商品詳細 ${r.page}`;
       const hero = document.getElementById('heroImg');
       if (RESULT_IMAGES[key]){
         hero.innerHTML = '';
