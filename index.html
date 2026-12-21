@@ -335,41 +335,54 @@
         const s = document.createElement('script'); s.src = src; s.async = true; s.onload = resolve; s.onerror = reject; document.head.appendChild(s);
       });
     }
+    // LIFFの準備。失敗・タイムアウトしたら false を返し、URL方式に切り替える
+    let liffState = null; // null=未試行, true=使える, false=使えない
+    function withTimeout(p, ms){
+      return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+    }
     async function ensureLiffReady(){
+      if (liffState !== null) return liffState;
       try{
-        if (!window.liff) await loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js');
-        if (window.liff && !liff._initCalled && LIFF_ID){ await liff.init({ liffId: LIFF_ID }); liff._initCalled = true; }
-      }catch(e){ console.warn('LIFF init skipped', e); }
+        if (!window.liff) await withTimeout(loadScript('https://static.line-scdn.net/liff/edge/2/sdk.js'), 4000);
+        await withTimeout(liff.init({ liffId: LIFF_ID }), 4000);
+        liffState = true;
+      }catch(e){
+        console.warn('LIFFが使えないため、URL方式で送ります', e);
+        liffState = false;
+      }
+      return liffState;
     }
 
-    document.getElementById('btnShareLine').onclick = async () => {
-      await ensureLiffReady();
-      if (!lastResult) return;
-      const text = buildResultText(lastResult);
-      const openLineShare = (t) => {
-        const url = 'https://line.me/R/share?text=' + encodeURIComponent(t);
-        if (window.liff?.openWindow && window.liff?.isInClient?.()) liff.openWindow({ url, external: true });
-        else window.location.href = url;
-      };
+    function openLineShare(t){
+      const url = 'https://line.me/R/share?text=' + encodeURIComponent(t);
       try{
-        const inClient = !!(window.liff?.isInClient?.());
-        const loggedIn = !!(window.liff?.isLoggedIn?.());
-        if (window.liff?.isApiAvailable?.('shareTargetPicker')){
+        if (liffState && liff.isInClient()) { liff.openWindow({ url, external: false }); return; }
+      }catch(e){}
+      window.location.href = url;
+    }
+
+    const shareBtn = document.getElementById('btnShareLine');
+    shareBtn.onclick = async () => {
+      if (!lastResult || shareBtn.disabled) return;
+      const text = buildResultText(lastResult);
+      const label = shareBtn.textContent;
+      shareBtn.disabled = true; shareBtn.textContent = '準備中…';
+      try{
+        const ok = await ensureLiffReady();
+        const canPicker = ok && liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker');
+        if (canPicker){
+          shareBtn.textContent = label; // 送信先を選ぶ画面の間は元に戻す
           const res = await liff.shareTargetPicker([{ type: 'text', text }]);
           if (res) alert('結果をLINEに送りました。');
-          return;
+          // res が空＝キャンセル。何もしない
+        } else {
+          openLineShare(text);
         }
-        const ctxType = window.liff?.getContext?.()?.type;
-        if (inClient && ['utou','room','group'].includes(ctxType)){
-          if (!loggedIn) await liff.login();
-          await liff.sendMessages([{ type: 'text', text }]);
-          alert('結果をLINEに送りました。');
-          return;
-        }
-        openLineShare(text);
       }catch(e){
-        console.error('LIFF share error:', e);
-        try{ openLineShare(text); }catch{ alert('LINE送信でエラーが発生しました。'); }
+        console.error('LINE送信エラー:', e);
+        openLineShare(text);
+      }finally{
+        shareBtn.disabled = false; shareBtn.textContent = label;
       }
     };
 
