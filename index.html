@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>冬の自分に贈る ご褒美アイテムチャート｜ステップ式</title>
+  <title>冬の自分に贈る ご褒美アイテムチャート</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
@@ -103,6 +103,7 @@
     .nav{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
     .btn{cursor:pointer; min-height:52px; padding:14px 18px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font:inherit; font-weight:700; width:100%; font-size:18px; color:var(--navy)}
     .btn.primary{background:linear-gradient(180deg,var(--navy-2),var(--navy)); color:#fff; border-color:var(--navy)}
+    .btn.sub{background:var(--ice); border-color:var(--ice-2); color:var(--navy)}
     .btn.line{background:#06c755; color:#fff; border-color:#05b14c}
     .btn[disabled]{opacity:.45; cursor:not-allowed}
     #navBar{position:fixed; left:0; right:0; bottom:0; z-index:9999; background:rgba(255,255,255,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-top:1px solid var(--line); box-shadow:0 -10px 30px rgba(28,42,72,.06); padding:12px 12px calc(12px + var(--safe))}
@@ -145,7 +146,9 @@
         </div>
         <div class="path" id="resPath"></div>
         <div class="nav">
-          <button class="btn line" id="btnShareLine">結果をLINEで送る</button>
+          <button class="btn primary send-btn" id="btnBuy">商品を購入したい</button>
+          <button class="btn sub send-btn" id="btnAsk">もう少し詳しく聞きたい</button>
+          <button class="btn line send-btn" id="btnShareLine">結果をLINEで送る</button>
           <button class="btn" id="btnRestart">はじめから</button>
         </div>
       </div>
@@ -414,12 +417,13 @@
       return liffState;
     }
 
-    const shareBtn = document.getElementById('btnShareLine');
-    shareBtn.onclick = async () => {
-      if (!lastResult || shareBtn.disabled) return;
-      const text = buildResultText(lastResult);
-      const label = shareBtn.textContent;
-      shareBtn.disabled = true; shareBtn.textContent = '送信中…';
+    // 結果ページのボタン → トークに送る文（extra があれば最後に1行あけて追加）
+    async function sendToChat(btn, extra){
+      if (!lastResult || btn.disabled) return;
+      const text = buildResultText(lastResult) + (extra ? `\n\n${extra}` : '');
+      const btns = document.querySelectorAll('.send-btn');
+      const label = btn.textContent;
+      btns.forEach(b => b.disabled = true); btn.textContent = '送信中…';
       try{
         const ok = await ensureLiffReady();
         const ctx = ok ? liff.getContext() : null;
@@ -427,7 +431,7 @@
         if (inChat){
           // LINEのトークから開いたとき：そのトークにそのまま送信
           await liff.sendMessages([{ type: 'text', text }]);
-          alert('結果をLINEに送りました。');
+          alert('LINEに送りました。');
           try{ liff.closeWindow(); }catch(e){}
         } else {
           alert('LINEのトーク画面から開いたときに送信できます。');
@@ -436,9 +440,12 @@
         console.error('LINE送信エラー:', e);
         alert('送信できませんでした。時間をおいてもう一度お試しください。');
       }finally{
-        shareBtn.disabled = false; shareBtn.textContent = label;
+        btns.forEach(b => b.disabled = false); btn.textContent = label;
       }
-    };
+    }
+    document.getElementById('btnBuy').onclick     = (e) => sendToChat(e.currentTarget, '商品を購入したい');
+    document.getElementById('btnAsk').onclick     = (e) => sendToChat(e.currentTarget, 'もう少し詳しく聞きたい');
+    document.getElementById('btnShareLine').onclick = (e) => sendToChat(e.currentTarget, '');
 
     // 雪を降らせる
     function makeSnow(){
